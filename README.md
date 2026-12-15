@@ -122,10 +122,10 @@ Findings
 
 ```mermaid
 flowchart LR
-    A0[NB0 Census API] --> B[NB1 Preprocessing JL]
-    A[NB0 Assembly] --> B
+    A0[D2_0 Census API] --> B[D2_1 Preprocessing]
+    A[D0 Assembly] --> B
     A --> C[D1_1 Preprocessing]
-    B --> F[NB2 Semantic Analysis]
+    B --> F[D2_2 Semantic Analysis]
     C --> D[D1_2 EDA]
     C --> E[D1_3 LLM Extraction]
     C --> G[INT Combined Models]
@@ -135,7 +135,7 @@ flowchart LR
 
 | Notebook | What it does | Output |
 |---|---|---|
-| `NB2_Messy_Data_Semantic_Analysis` | Direction 2: topics, sentiment and text features | `Data/fraud_scam_complaint_data_transformed.csv` |
+| `D2_2_Messy_Data_Semantic_Analysis` | Direction 2: topics, sentiment and text features | `Data/fraud_scam_complaint_data_transformed.csv` |
 | `D1_1_Preprocessing` | Fraud/scam filter, outcome, cleaning | `D1 Data/d1_clean.csv` |
 | `D1_2_EDA` | Relief rate by year, company and narrative length; leakage check | figures in `outputs/D1 Result/` |
 | `D1_3_LLM_Extraction` | LLM labelling, validation and full batch run | `D1 LLM/labels_haiku_all.csv` |
@@ -143,4 +143,4 @@ flowchart LR
 
 Notes
 - `D1_1` also saves `test_ids.csv`, a random 25% sample. It is only used to keep those complaints out of the LLM validation samples. Model evaluation uses the time split above.
-- In `NB2` the line that saves `fraud_scam_complaint_data_transformed.csv` is currently commented out; the file on Drive comes from an earlier run.
+- In `D2_2` the line that saves `fraud_scam_complaint_data_transformed.csv` is currently commented out; the file on Drive comes from an earlier run.
